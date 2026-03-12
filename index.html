@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMEER · Academic Writer</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ========== style.css ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: #fbfcfe;
+      color: #1e293b;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ===== LUXURY COLOR PALETTE ===== */
+    :root {
+      --navy: #0a1a2f;
+      --deep-indigo: #1e3a5f;
+      --gold: #c6a15b;
+      --gold-light: #e0c285;
+      --soft-gray: #f0f3f8;
+      --white: #ffffff;
+      --slate: #334155;
+      --shadow-sm: 0 10px 30px -10px rgba(10, 26, 47, 0.1);
+      --shadow-lg: 0 25px 50px -12px rgba(10, 26, 47, 0.25);
+      --glass-bg: rgba(255, 255, 255, 0.6);
+      --border-light: rgba(198, 161, 91, 0.2);
+    }
+
+    /* ===== UTILITY & LAYOUT ===== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 3px;
+    }
+    .text-gold {
+      color: var(--gold);
+    }
+    .bg-soft {
+      background-color: var(--soft-gray);
+    }
+
+    /* ===== NAVIGATION (glassmorphism) ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .logo span {
+      color: var(--gold);
+    }
+    .nav-menu {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--slate);
+      transition: 0.2s;
+      font-size: 1rem;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+    }
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    /* ===== HERO SECTION (3D floating elements) ===== */
+    .hero {
+      padding: 4rem 0 6rem;
+      background: linear-gradient(145deg, #ffffff 0%, #f6f9ff 100%);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      color: var(--gold);
+      display: block;
+      font-size: 2.2rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--slate);
+      max-width: 500px;
+      margin: 1.8rem 0 2.5rem;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: white;
+      margin-left: -0.5rem;
+      margin-top: 0.5rem;
+    }
+    .btn-primary:hover {
+      background: var(--deep-indigo);
+      transform: translateY(4px);
+      box-shadow: var(--shadow-lg);
+      
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--navy);
+      margin-left: -0.5rem;
+      margin-top: 0.5rem;
+    }
+    .btn-outline:hover {
+      background: var(--gold);
+      color: white;
+      transform: translateY(4px);
+    }
+    /* 3D abstract cards */
+    .hero-visual {
+      position: relative;
+      min-height: 380px;
+    }
+    .floating-card {
+      position: absolute;
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 35px 60px -20px rgba(10,40,70,0.3);
+      border: 1px solid rgba(255,255,255,0.6);
+      width: 240px;
+      transition: transform 0.25s ease;
+      animation: float 6s infinite alternate ease-in-out;
+    }
+    .card-1 {
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #ffffffec, #ffffffb3);
+      border-left: 4px solid var(--gold);
+    }
+    .card-2 {
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(145deg, var(--navy), #1f3a5f);
+      color: white;
+      animation-delay: 1s;
+      width: 220px;
+    }
+    .card-2 i { color: var(--gold); margin-right: 8px; }
+    .card-3 {
+      top: 50%;
+      left: 40px;
+      transform: translateY(-50%);
+      background: white;
+      border-right: 4px solid var(--gold);
+      animation-delay: 0.5s;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-14px) rotate(0.5deg); }
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .profile-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      border: 1px solid var(--border-light);
+      transition: all 0.3s;
+    }
+    .profile-card:hover {
+      transform: scale(1.02) translateY(8px);
+    }
+    /* .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--gold-light), var(--gold));
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--navy);
+      box-shadow: 0 15px 25px -8px rgba(198,161,91,0.3);
+    } */
+
+    .profile-img {
+      height: 150px;
+      border-radius: 50%;
+      background-image: url("profile.jpg");
+      background-size: cover;
+      background-position: center;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 15px 25px -8px rgba(198,161,91,0.3);
+      width: 150px;
+    }
+
+
+    .specialties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+    .specialty-tag {
+      background: var(--soft-gray);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--navy);
+      border-left: 2px solid var(--gold);
+    }
+
+    /* ===== SERVICES CARDS ===== */
+    .services-grid, .benefits-grid, .process-grid, .portfolio-grid, .testimonials-grid, .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 2.2rem 1.8rem;
+      border-radius: 32px;
+      box-shadow: var(--shadow-sm);
+      transition: 0.25s ease;
+      border: 1px solid #ffffff70;
+      backdrop-filter: blur(4px);
+      position: relative;
+      z-index: 2;
+    }
+    .service-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold-light);
+    }
+    .service-icon {
+      font-size: 2.4rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ===== WHY CHOOSE (neumorphism / glass) ===== */
+    .benefit-card {
+      background: #edf2f9;
+      border-radius: 30px;
+      padding: 2rem;
+      box-shadow: inset 4px 4px 8px #d0d9e6, inset -4px -4px 8px #ffffff, 0 10px 20px -5px rgba(0,0,0,0.05);
+      transition: 0.2s;
+    }
+    .benefit-card i {
+      color: var(--gold);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ===== PROCESS ===== */
+    .process-card {
+      background: white;
+      border-radius: 40px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 15px 30px -15px var(--navy);
+      border-bottom: 3px solid var(--gold);
+    }
+    .step-num {
+      background: var(--gold);
+      color: var(--navy);
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin: 0 auto 1rem;
+      font-size: 1.4rem;
+    }
+
+    /* ===== PORTFOLIO ===== */
+    .portfolio-card {
+      border-radius: 28px;
+      overflow: hidden;
+      background: white;
+      box-shadow: var(--shadow-sm);
+    }
+    .portfolio-img {
+      height: 200px;
+      background: linear-gradient(145deg, #e6d5b8, #c8b18b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--navy);
+    }
+    .portfolio-info {
+      padding: 1.5rem;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonial-card {
+      background: white;
+      border-radius: 40px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .stars i {
+      color: var(--gold);
+    }
+
+    /* ===== PRICING ===== */
+    .pricing-card {
+      background: rgba(226, 224, 224, 0.322);
+      border-radius: 38px;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+      transition: 0.3s;
+    }
+    .pricing-card.premium {
+      background: var(--navy);
+      color: white;
+    }
+    .pricing-card.premium .btn {
+      background: var(--gold);
+      color: var(--navy);
+      padding-bottom: -1rem;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: fr 1fr;
+      gap: 3rem;
+      align-self: center;
+    }
+    .whatsapp-block {
+      background: #25D36610;
+      border-radius: 40px;
+      padding: 2rem;
+      border: 1px solid #25D366;
+      text-align: center;
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.2rem 2.5rem;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 1.5rem 0;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 1rem;
+      margin: 0.7rem 0;
+      border-radius: 50px;
+      border: 1px solid #d4dcec;
+    }
+
+     /* FAQ accordion */
+    .faq-item {
+      background: white;
+      border-radius: 28px;
+      margin-bottom: 1rem;
+      padding: 1rem 2rem;
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; margin-top: 1rem; }
+
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--navy);
+      color: #adb7c6;
+      padding: 3rem 0 1rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      
+    }
+    .footer a {
+      color: var(--gold-light);
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--gold);
+      color: var(--navy);
+      width: 48px;
+      height: 48px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      opacity: 0;
+      transition: 0.2s;
+      pointer-events: none;
+      box-shadow: var(--shadow-lg);
+    }
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .nav-menu { display: none; }
+      .hamburger { display: block; }
+      .nav-menu.active { display: flex; flex-direction: column; background: white; padding: 2rem; position: absolute; top: 70px; left: 0; width: 100%; }
+      .hero .container { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 300px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 1.5rem; }
+      .section-title { font-size: 2rem; }
+      .floating-card { width: 180px; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation (glassmorphism) -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">SAMEER<span>.</span></div>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#pricing" class="nav-link">Pricings</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#contact" class="nav-link">Hire</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1><span>Academic writer</span> SAMEER</h1>
+        <p>Monographs • Research • Thesis • Editing. Elevate your scholarship with precise, elegant academic writing.</p>
+        <div class="btn-group">
+          <a href="#contact" class="btn btn-primary">Hire now</a>
+          <a href="#services" class="btn btn-outline">View services</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-card card-1"><i class="fas fa-scroll" style="color: var(--gold);"></i> <strong>Monograph</strong> – 50+ pages</div>
+        <div class="floating-card card-2"><i class="fas fa-magnifying-glass"></i> Literature review</div>
+        <div class="floating-card card-3"><i class="fas fa-quote-right"></i> APA, MLA, IEEE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="bg-soft">
+    <div class="container">
+      <h2 class="section-title">About SAMEER</h2>
+      <div class="about-grid">
+        <div class="profile-card">
+          <div class="profile-img"><i class="fas fa-user-graduate11"></i></div>
+          <h3>SAMEER</h3>
+          <p style="color: var(--gold);">Academic writer · 3+ years</p>
+          <div class="specialties">
+            <span class="specialty-tag">Monographs</span>
+            <span class="specialty-tag">Research Papers</span>
+            <span class="specialty-tag">Thesis</span>
+            <span class="specialty-tag">Analysis</span>
+            <span class="specialty-tag">Editing</span>
+          </div>
+        </div>
+        <div>
+          <p style="font-size: 1.2rem;">Sameer is a professional Academic Writer with a Bachelor’s degree in Business Administration (MBA) and strong expertise in academic research and scholarly writing. Specializing in the development of high-quality research papers, monographs, essays, reports, and academic documents across various disciplines. Skilled in APA, MLA, Harvard, and Chicago citation styles, ensuring well-structured, plagiarism-free, and academically sound content. Also experienced in editing, proofreading, literature reviews, and thesis support to help students and researchers achieve academic excellence.</p>
+          <p style="margin-top: 1.2rem;">Specialisations: Academic Research & Scholarly Writing, Research Papers & Monographs, Literature Reviews, Thesis & Dissertation Assistance, Editing & Proofreading.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section (icons + hover) -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Expert academic services</h2>
+      <div class="services-grid">
+        <div class="service-card"><i class="fas fa-book service-icon"></i><h3>Research papers</h3><p>From hypothesis to conclusion</p></div>
+        <div class="service-card"><i class="fas fa-scroll service-icon"></i><h3>Monographs</h3><p>In-depth scholarly books</p></div>
+        <div class="service-card"><i class="fas fa-layer-group service-icon"></i><h3>Literature reviews</h3><p>Synthesize sources</p></div>
+        <div class="service-card"><i class="fas fa-graduation-cap service-icon"></i><h3>Thesis support</h3><p>Structure & editing</p></div>
+        <div class="service-card"><i class="fas fa-layer-group service-icon"></i><h3>Case studies</h3><p>Rich analysis</p></div>
+        <div class="service-card"><i class="fas fa-file-lines service-icon"></i><h3>Reports</h3><p>Technical & policy</p></div>
+        <div class="service-card"><i class="fas fa-pencil service-icon"></i><h3>Proofreading</h3><p>Clarity & grammar</p></div>
+        <div class="service-card"><i class="fas fa-quote-right service-icon"></i><h3>Citations</h3><p>APA, MLA, Chicago, IEEE</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose SAMEER (benefits) -->
+  <section class="bg-soft" id="why">
+    <div class="container">
+      <h2 class="section-title">Why choose SAMEER</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card"><i class="fas fa-medal"></i><h3>Professional quality</h3><p>Flawless language & argument</p></div>
+        <div class="benefit-card"><i class="fas fa-lightbulb"></i><h3>Original structured</h3><p>100% authentic work</p></div>
+        <div class="benefit-card"><i class="fas fa-clock"></i><h3>Timely delivery</h3><p>Always meet deadlines</p></div>
+        <div class="benefit-card"><i class="fas fa-message"></i><h3>Clear communication</h3><p>Daily updates</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process (step cards) -->
+  <section id="process">
+    <div class="container">
+      <h2 class="section-title">Simple process</h2>
+      <div class="process-grid">
+        <div class="process-card"><div class="step-num">1</div><h3>Share requirements</h3><p>Topic, length, style</p></div>
+        <div class="process-card"><div class="step-num">2</div><h3>Discuss & deadline</h3><p>Scope & timeline</p></div>
+        <div class="process-card"><div class="step-num">3</div><h3>Writing & research</h3><p>Deep work phase</p></div>
+        <div class="process-card"><div class="step-num">4</div><h3>Review & final</h3><p>Revision until perfect</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio / sample work -->
+  <!-- <section id="portfolio" class="bg-soft">
+    <div class="container">
+      <h2 class="section-title">Sample work</h2>
+      <div class="portfolio-grid">
+        <div class="portfolio-card"><div class="portfolio-img"><i class="fas fa-file-pdf"></i></div><div class="portfolio-info"><h3>Monograph excerpt</h3><p>History of science · 30 p.</p></div></div>
+        <div class="portfolio-card"><div class="portfolio-img"><i class="fas fa-chart-line"></i></div><div class="portfolio-info"><h3>Market report</h3><p>Financial analysis</p></div></div>
+        <div class="portfolio-card"><div class="portfolio-img"><i class="fas fa-microscope"></i></div><div class="portfolio-info"><h3>Lit review</h3><p>AI in education</p></div></div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">Client words</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card"><div class="stars">★★★★★</div><p>"SAMEER transformed my dissertation into a polished monograph."</p><h4>— Tariq Sahil</h4></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><p>"Fast, precise, and spot-on with citations. Highly recommend."</p><h4>— Amjad Amin</h4></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><p>"The only writer I trust with my case studies."</p><h4>— M. Ayoub</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing packages -->
+  <section id="pricing" class="bg-soft">
+    <div class="container">
+      <h2 class="section-title">Packages</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card"><h3>Editing</h3><p class="text-gold" style="font-size:2rem;">500 AF</p><p>per 1k words</p><a href="#contact" class="btn btn-outline">select</a></div>
+        <div class="pricing-card premium"><h3>Monograph</h3><p style="font-size:2rem;">3000+ AF</p><p>full service</p><a href="#contact" class="btn btn-primary">inquire</a></div>
+        <div class="pricing-card"><h3>Research paper</h3><p style="font-size:2rem;">3000+ AF</p><p>up to 8k words</p><a href="#contact" class="btn btn-outline">select</a></div>
+      </div>
+    </div>
+  </section>
+
+   <!-- FAQ ACCORDION -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">FAQ</h2>
+      <div class="faq-list">
+        <div class="faq-item"><div class="faq-question">What styles do you format? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">APA, MLA, Chicago, IEEE, Harvard — all major styles.</div></div>
+        <div class="faq-item"><div class="faq-question">Is the work original? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">100% custom, each project includes plagiarism report.</div></div>
+        <div class="faq-item"><div class="faq-question">How do I hire you? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Click the WhatsApp button below or fill the form.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / hire section with WhatsApp functional button -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Hire SAMEER</h2>
+      <div class="contact-grid">
+        <div class="whatsapp-block">
+          <i class="fab fa-whatsapp" style="font-size: 3rem; color: #25D366;"></i>
+          <h3>We Prefer Direct WhatsApp Contact</h3>
+          <a href="https://wa.me/12345678901?text=Hello%20SAMEER%2C%20I%20want%20to%20hire%20you%20for%20academic%20writing%20work." class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i> SAJID SAMEER</a>
+          <p>Contact Number: +93 78 34 23 223.</p>
+          <p>E-mail: Aminsalar3362@gmail.com.</p>
+        </div>
+        <!-- <div>
+          <form class="contact-form" id="dummyForm">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Email address">
+            <textarea rows="4" placeholder="Tell about your project..."></textarea>
+            <button type="submit" class="btn btn-primary" style="border: none; margin-left: 0.3rem;">Send inquiry</button>
+          </form>
+        </div> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><h4 style="color: white;">SAMEER</h4><p>Academic writing & research</p></div>
+      <div><h4 style="color: white;">Services</h4><p>Monographs · Editing · Reports</p></div>
+      <div><h4 style="color: white;">E-mail</h4><p>Aminsalar3362@gmail.com</p></div>
+      <div><h4 style="color: white;">Contact</h4><p>+93 78 34 23 223</p></div>
+      <!-- <div><h4 style="color: white;">Social</h4><i class="fab fa-linkedin"></i> <i class="fab fa-twitter"></i></div> -->
+    </div>
+    <div class="container" style="text-align:center; margin-top:3rem;">© 2026 SAMEER Academic. All rights reserved.</div>
+  </footer>
+
+  <!-- Back to Top button -->
+  <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+  <!-- script.js -->
+  <script>
+    (function() {
+      // Mobile menu
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+      });
+
+      // Close menu on link click (mobile)
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+        });
+      });
+
+        // navbar scroll effect
+      window.addEventListener('scroll', ()=>{
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY>20);
+      });
+
+
+      // Active nav highlight on scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      function setActiveLink() {
+        let scrollY = window.scrollY + 120;
+        sections.forEach(sec => {
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          const id = sec.getAttribute('id');
+          if (scrollY >= top && scrollY < top + height) {
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === '#' + id) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', setActiveLink);
+      setActiveLink();
+
+      // Scroll reveal (fade-up simple)
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('section > .container > *:not(h2)').forEach(el => {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        observer.observe(el);
+      });
+
+        // FAQ accordion
+      document.querySelectorAll('.faq-question').forEach(q=>{
+        q.addEventListener('click', ()=>{
+          const item = q.parentElement;
+          item.classList.toggle('open');
+        });
+      });
+
+      // back to top button
+      const backBtn = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 600) backBtn.classList.add('show');
+        else backBtn.classList.remove('show');
+      });
+      backBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // dummy form prevent submit
+      document.getElementById('dummyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thank you. (This is a static demo — to actually hire, use WhatsApp.)');
+      });
+
+      // small floating motion (mouse parallax on hero cards)
+      const cards = document.querySelectorAll('.floating-card');
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 10;
+        const y = (e.clientY / window.innerHeight - 0.5) * 8;
+        cards.forEach((card, i) => {
+          const strength = i + 1 * 2;
+          card.style.transform = `translate(${x * strength}px, ${y * strength}px) rotate(0.2deg)`;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
